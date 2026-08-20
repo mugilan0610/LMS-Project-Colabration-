@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Create Batch{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 600px;">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">➕ Create Batch</h2>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <small style="color: #e53e3e;">{{ field.errors.0 }}</small>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="{% url 'staff_dashboard' %}" class="btn" style="background:#e2e8f0; color:#333;">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

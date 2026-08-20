@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{% if course %}Edit{% else %}Add{% endif %} Course{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 600px;">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">{% if course %}✏️ Edit{% else %}➕ Add{% endif %} Course</h2>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <small style="color: #e53e3e;">{{ field.errors.0 }}</small>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">{% if course %}Update{% else %}Create{% endif %} Course</button>
+            <a href="{% url 'admin_dashboard' %}" class="btn" style="background:#e2e8f0; color:#333;">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

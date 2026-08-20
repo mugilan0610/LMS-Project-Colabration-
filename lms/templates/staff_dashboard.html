@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Staff Dashboard{% endblock %}
+{% block content %}
+<div class="container">
+    <h2 style="margin-bottom: 1.5rem;">👨‍🏫 Staff Dashboard</h2>
+    <div class="flex-btns">
+        <a href="{% url 'staff_lesson' %}" class="btn btn-primary">➕ Add Lesson</a>
+        <a href="{% url 'staff_batch' %}" class="btn btn-success">➕ Create Batch</a>
+        <a href="{% url 'staff_task' %}" class="btn btn-warning">➕ Assign Task</a>
+        <a href="{% url 'staff_attendance' %}" class="btn btn-primary">➕ Mark Attendance</a>
+    </div>
+    <div class="grid grid-2">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">My Batches</h3>
+            </div>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Duration</th>
+                </tr>
+                {% for batch in batches %}
+                <tr>
+                    <td>{{ batch.name }}</td>
+                    <td>{{ batch.course.title }}</td>
+                    <td>{{ batch.start_date }} to {{ batch.end_date }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" style="text-align:center; color:#666;">No batches created.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Assigned Tasks</h3>
+            </div>
+            <table>
+                <tr>
+                    <th>Title</th>
+                    <th>Batch</th>
+                    <th>Due Date</th>
+                </tr>
+                {% for task in tasks %}
+                <tr>
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.batch.name }}</td>
+                    <td>{{ task.due_date|date:"M d, Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" style="text-align:center; color:#666;">No tasks assigned.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

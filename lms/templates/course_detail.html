@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2>{{ course.title }}</h2>
+                <p style="color: #666;">{{ course.description }}</p>
+            </div>
+            <div class="stat-card" style="padding: 0.5rem;">
+                <div class="stat-number">{{ avg_rating }}⭐</div>
+                <div class="stat-label">Avg Rating</div>
+            </div>
+        </div>
+    </div>
+    <div class="grid grid-2">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">📖 Lessons</h3>
+            </div>
+            {% for lesson in lessons %}
+            <div class="course-item">
+                <h4>{{ lesson.title }}</h4>
+                <p style="color: #666; font-size: 0.9rem;">{{ lesson.content|truncatewords:30 }}</p>
+            </div>
+            {% empty %}
+            <p style="color: #666;">No lessons available yet.</p>
+            {% endfor %}
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">💬 Comments</h3>
+            </div>
+            {% for comment in comments %}
+            <div class="comment-box">
+                <strong>{{ comment.student.username }}</strong>
+                <span style="color: #999; font-size: 0.8rem;">{{ comment.created_at|date:"M d, Y" }}</span>
+                <p style="margin-top: 0.5rem;">{{ comment.text }}</p>
+            </div>
+            {% empty %}
+            <p style="color: #666;">No comments yet.</p>
+            {% endfor %}
+            <form method="post" style="margin-top: 1rem;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="comment">
+                {{ comment_form.text }}
+                <button type="submit" class="btn btn-primary">Add Comment</button>
+            </form>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">⭐ Rate This Course</h3>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="rating">
+                <label class="form-label">Your Rating (1-5)</label>
+                {{ rating_form.score }}
+                <button type="submit" class="btn btn-success">Submit Rating</button>
+            </form>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">❓ Submit Query</h3>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="query">
+                {{ query_form.subject }}
+                {{ query_form.message }}
+                <button type="submit" class="btn btn-primary">Submit Query</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+    <h1>Welcome to LMS Portal</h1>
+    <p>Your complete learning management solution for students, staff, and administrators.</p>
+</div>
+<div class="container">
+    <div class="login-cards">
+        <a href="{% url 'login' %}" class="login-card">
+            <div style="font-size: 3rem;">🎓</div>
+            <h3>Student Login</h3>
+            <p>Access courses, submit queries, and track your progress.</p>
+            <span class="btn btn-primary">Login as Student</span>
+        </a>
+        <a href="{% url 'login' %}" class="login-card">
+            <div style="font-size: 3rem;">👨‍🏫</div>
+            <h3>Staff Login</h3>
+            <p>Manage batches, lessons, tasks, and attendance.</p>
+            <span class="btn btn-success">Login as Staff</span>
+        </a>
+        <a href="{% url 'login' %}" class="login-card">
+            <div style="font-size: 3rem;">⚙️</div>
+            <h3>Admin Login</h3>
+            <p>Manage courses, users, and system settings.</p>
+            <span class="btn btn-warning">Login as Admin</span>
+        </a>
+    </div>
+</div>
+{% endblock %}
